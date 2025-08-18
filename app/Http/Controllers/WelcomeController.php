@@ -8,8 +8,9 @@ use App\Models\Blog;
 class WelcomeController extends Controller
 {
     public function index()
-    {
-        $blogs = Blog::all();
+    { 
+         $blogs = Blog::paginate(10);
+        // $blogs = Blog::all();
         return view('welcome', compact('blogs'));
     }
 }
